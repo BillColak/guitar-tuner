@@ -32,6 +32,7 @@ export function useMicrophone(): Microphone {
       streamRef.current = stream;
       const ctx = new AudioContext();
       ctxRef.current = ctx;
+      await ctx.resume();
       const source = ctx.createMediaStreamSource(stream);
       const node = ctx.createAnalyser();
       node.fftSize = 4096; // long enough window to resolve low E (82 Hz) reliably

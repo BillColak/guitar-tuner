@@ -13,6 +13,12 @@ test('highlights the nearest string to the detected note', () => {
   expect(screen.getByTestId('string-E2')).toHaveAttribute('data-active', 'false');
 });
 
+test('highlights E4 (not E2) for the high E string', () => {
+  render(<StringSelector activeMidi={64} />); // E4
+  expect(screen.getByTestId('string-E4')).toHaveAttribute('data-active', 'true');
+  expect(screen.getByTestId('string-E2')).toHaveAttribute('data-active', 'false');
+});
+
 test('highlights nothing when idle', () => {
   render(<StringSelector activeMidi={null} />);
   expect(screen.getByTestId('string-A2')).toHaveAttribute('data-active', 'false');
